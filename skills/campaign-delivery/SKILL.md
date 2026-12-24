@@ -39,7 +39,7 @@ contact + signal + exclusion filters). Validate filter values for free:
 → **POST** `/v1/ai-ark/companies` · per result · `ai_ark.companies.search`
 → **POST** `/v1/apollo/organizations/search` · 0 ColdIQ cr, only with the user's own Apollo key (else skip) · `apollo.organizations.search`
 Layer in signals (see [signal-detection](../signal-detection/SKILL.md)):
-→ **GET** `/v1/signalbase/funding-signals` · ? cr · `signalbase.funding_signals` (unverified)
+→ **GET** `/v1/predictleads/discover/financing_events` · 0.18 cr · `predictleads.discover.financing_events`
 
 **Phase 5b — Score & tier** (see [tam-scoring](../tam-scoring/SKILL.md)), then **dedup**
 (see [list-dedup](../list-dedup/SKILL.md)) BEFORE paying to enrich.

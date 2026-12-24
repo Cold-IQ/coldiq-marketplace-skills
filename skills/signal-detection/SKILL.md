@@ -23,14 +23,10 @@ as research guidance.
 
 | Signal | Method | Path | Credits | Endpoint ID | Notes |
 |--------|--------|------|---------|-------------|-------|
-| Funding events | GET | `/v1/signalbase/funding-signals` | unknown | `signalbase.funding_signals` | Series A+ / rounds |
-| Acquisition / M&A | GET | `/v1/signalbase/acquisition-signals` | unknown | `signalbase.acquisition_signals` | |
-| Job changes (champion moves) | GET | `/v1/signalbase/job-change-signals` | unknown | `signalbase.job_change_signals` | Role-aware |
-| Hiring surge | GET | `/v1/signalbase/hiring-signals` | unknown | `signalbase.hiring_signals` | Open postings |
 | Company jobs (one company) | POST | `/v1/limadata/jobs` | 2 | `limadata.jobs` | LinkedIn jobs for a page |
-| Financing events (alt source) | GET | `/v1/predictleads/discover/financing_events` | 0.18 | `predictleads.discover.financing_events` | |
-| Job openings (alt source) | GET | `/v1/predictleads/discover/job_openings` | 0.18 | `predictleads.discover.job_openings` | By O*NET / location |
-| News events | GET | `/v1/predictleads/discover/news_events` | 0.18 | `predictleads.discover.news_events` | |
+| Funding events | GET | `/v1/predictleads/discover/financing_events` | 0.18 | `predictleads.discover.financing_events` | |
+| Hiring surge / job openings | GET | `/v1/predictleads/discover/job_openings` | 0.18 | `predictleads.discover.job_openings` | By O*NET / location |
+| Acquisition / M&A, new hires, news | GET | `/v1/predictleads/discover/news_events` | 0.18 | `predictleads.discover.news_events` | `categories=acquires` or `hires,promotes,leaves` |
 | Tech adoption / removal | GET | `/v1/predictleads/companies/{companyIdOrDomain}/technology_detections` | 0.18 | `predictleads.company.technology_detections` | |
 | Buying intent (job + tech) | POST | `/v1/theirstack/companies/buying_intents` | 3 | `theirstack.companies.buying_intents` | |
 | LinkedIn post engagement | POST | `/v1/limadata/posts/reactions` | 2 | `limadata.posts.reactions` | Warm-engager lists |
@@ -40,9 +36,9 @@ as research guidance.
 
 - **Tier 1 — highest intent (same-day):** Series A+ funding, expansion into new market, leadership
   change in the buyer's department. Budget approved or imminent.
-  → **GET** `/v1/signalbase/funding-signals` · ? cr · `signalbase.funding_signals` (unverified)
+  → **GET** `/v1/predictleads/discover/financing_events` · 0.18 cr · `predictleads.discover.financing_events`
 - **Tier 2 — strong (30–90d):** competitor tech adoption, partnership/acquisition, hiring surge (5+).
-  → **GET** `/v1/signalbase/hiring-signals` · ? cr · `signalbase.hiring_signals` (unverified)
+  → **GET** `/v1/predictleads/discover/job_openings` · 0.18 cr · `predictleads.discover.job_openings`
 - **Tier 3 — moderate (nurture):** 1–3 job postings, award/recognition, product launch.
   → **GET** `/v1/predictleads/discover/job_openings` · 0.18 cr · `predictleads.discover.job_openings`
 - **Tier 4 — weak (context only):** social activity, traffic spikes, general news.
@@ -50,10 +46,10 @@ as research guidance.
 
 ## The 30 triggers → where to source them
 
-- **Funding & financial:** Series A+ (`signalbase.funding_signals`), M&A
-  (`signalbase.acquisition_signals`), financing events (`predictleads.discover.financing_events`).
-- **Hiring & team:** new exec / champion move (`signalbase.job_change_signals`), hiring surge
-  (`signalbase.hiring_signals`), SDR/BDR or dept expansion (`limadata.jobs`, `predictleads.discover.job_openings`).
+- **Funding & financial:** Series A+ and other rounds (`predictleads.discover.financing_events`), M&A
+  (`predictleads.discover.news_events` with `categories=acquires`).
+- **Hiring & team:** new exec / champion move (`predictleads.discover.news_events` with
+  `categories=hires,promotes,leaves`), hiring surge (`predictleads.discover.job_openings`), SDR/BDR or dept expansion (`limadata.jobs`, `predictleads.discover.job_openings`).
 - **Technology & digital:** new tech adoption / stack removal (`predictleads.company.technology_detections`),
   buying intent (`theirstack.companies.buying_intents`), running ads / launches (`serper.news`).
 - **Competitive & vendor:** competitor reviews / contract expiry / comparison shopping — no native

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- SignalBase is retired from ColdIQ: the 6 `signalbase.*` catalog entries are gone. `signal-detection`,
+  `campaign-delivery`, `crawford-method`, `icp-personas` and `tam-scoring` now use PredictLeads
+  financing events, news events (`acquires`, `hires`, `promotes`, `leaves`) and job openings.
 - **apollo-search** — ColdIQ no longer resells Apollo. The skill now says it works only with the
   user's own Apollo API key connected in ColdIQ (Settings → Connect your tools), at 0 ColdIQ
   credits; without a key every `/v1/apollo/*` call answers 400, so the agent must not offer it.

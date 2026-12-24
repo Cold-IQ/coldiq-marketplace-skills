@@ -70,7 +70,7 @@ Grammar: `→ **<METHOD>** \`<path>\` · <credits> cr · \`<endpoint.id>\``
 - every inline callout id must also appear in the skill's table (the validator enforces this)
 
 If an endpoint is `verified:false` in the catalog (most are, pending live confirmation),
-append `(unverified)` to the callout, e.g. `… · `signalbase.funding_signals` (unverified)`.
+append `(unverified)` to the callout, e.g. `… · `serper.news` (unverified)`.
 
 ## 5. Substitutions & base-URL swaps
 
