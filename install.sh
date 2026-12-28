@@ -172,6 +172,11 @@ fs.writeFileSync(t,out);
 
 # ============================================================================
 # Detect which agents are present
+# On `curl … | bash`, bash reads this script from the same stdin that it gives to child
+# processes. A child that reads stdin (the skills CLI does) ate the rest of the script, so the
+# agents after it were skipped with exit code 0. The group makes bash read the full script first,
+# and `</dev/null` at its end gives the children an empty stdin.
+{
 # ============================================================================
 HAS_CLAUDE=false;  command -v claude  >/dev/null 2>&1 && HAS_CLAUDE=true
 HAS_CURSOR=false;  { command -v cursor >/dev/null 2>&1 || [ -d "$HOME/.cursor" ]; } && HAS_CURSOR=true
@@ -325,3 +330,4 @@ printf '%b\n' "$CONFIGURED"
 printf '\n%s\n' "  ${DIM}Hosted MCP ${MCP_URL} — sign in with your ColdIQ account the first time each agent connects.${RESET}"
 printf '%s\n' "  ${DIM}Re-run this command any time to update.${RESET}"
 printf '\n'
+} </dev/null
