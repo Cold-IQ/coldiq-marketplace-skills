@@ -23,7 +23,7 @@ you spend credits sourcing and enriching. Mostly methodology; a few steps source
 |------|--------|------|---------|-------------|-------|
 | Validate filter values (ICP criteria) | POST | `/v1/limadata/references/autocomplete` | free | `limadata.references.autocomplete` | Confirm titles/industries exist |
 | Size the addressable market | POST | `/v1/ai-ark/companies` | per result | `ai_ark.companies.search` | How many fit the ICP |
-| Layer intent for prioritization | GET | `/v1/signalbase/funding-signals` | unknown | `signalbase.funding_signals` | Bump in-market accounts |
+| Layer intent for prioritization | GET | `/v1/predictleads/discover/financing_events` | 0.18 | `predictleads.discover.financing_events` | Bump in-market accounts |
 | Map the buying committee | POST | `/v1/limadata/prospect/employees` | 25 | `limadata.prospect.employees` | Find personas at an account |
 
 ## 1. Define the ICP (3 layers + scoring)
@@ -53,7 +53,7 @@ Check how many companies actually fit before committing:
 4-layer selection: firmographic fit · technographic indicators · CRM intelligence (closed-lost,
 lost-to-competitor, churned) · lookalike modeling from best customers. Then prioritize the
 in-market ones:
-→ **GET** `/v1/signalbase/funding-signals` · ? cr · `signalbase.funding_signals` (unverified)
+→ **GET** `/v1/predictleads/discover/financing_events` · 0.18 cr · `predictleads.discover.financing_events`
 
 Track stage progression: Identified → Aware → Interested (5+ clicks / 10+ engagements) → Considering
 (site visits, content, demo interest).

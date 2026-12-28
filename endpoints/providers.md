@@ -23,7 +23,7 @@ The ColdIQ marketplace (`api.coldiq.com`) exposes ~39 provider groups. Two kinds
 
 ## Resold — signals & jobs
 
-`signalbase` (funding/acquisition/job-change/hiring/investors/companies), `predictleads`,
+`predictleads`,
 `theirstack`, `career-site-jobs`, `linkedin-jobs-api`.
 
 ## Resold — SEO / web / search

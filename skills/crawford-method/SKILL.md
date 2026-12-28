@@ -39,7 +39,7 @@ single signal — multiple data points pulling against each other.
 - **Existential data point** — the metric that separates good-fit from bad-fit (sweet-spot range)
 
 Source these heuristics from public data via ColdIQ:
-→ **GET** `/v1/signalbase/funding-signals` · ? cr · `signalbase.funding_signals` (unverified) — funding amplifier
+→ **GET** `/v1/predictleads/discover/financing_events` · 0.18 cr · `predictleads.discover.financing_events` — funding amplifier
 → **POST** `/v1/limadata/jobs` · 2 cr · `limadata.jobs` — hiring / no-SDR heuristics
 → **POST** `/v1/limadata/research/ai-search` · 0.3 cr · `limadata.research.ai_search` — filings, regulation, public events
 → **POST** `/v1/limadata/enrich/company` · 1 cr · `limadata.enrich.company` — growth, tech, firmographic heuristics

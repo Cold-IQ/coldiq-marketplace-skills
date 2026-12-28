@@ -4,7 +4,7 @@ Generated from `catalog.json` (v2026.07.23). Base URL `https://api.coldiq.com`. 
 
 > Credit values are best-effort from the pasted admin dump. The dump's 'Cost' column was garbled for several groups (e.g. all apollo rows showed 2832, all blitzapi showed 2994). Real per-call costs are taken from each endpoint's description text. Any value we could not read is 'unknown'.
 
-**144 endpoints across 30 groups.** This is a curated, GTM-relevant slice of the full ~575-endpoint marketplace — see `_raw/catalog-dump.txt` for the complete pasted list.
+**138 endpoints across 29 groups.** This is a curated, GTM-relevant slice of the full ~575-endpoint marketplace — see `_raw/catalog-dump.txt` for the complete pasted list.
 
 ## ai-ark
 
@@ -267,17 +267,6 @@ Generated from `catalog.json` (v2026.07.23). Base URL `https://api.coldiq.com`. 
 | POST | `/v1/serper/news` | unknown | `serper.news` | Google News search (tbs param for recency) |
 | POST | `/v1/serper/places` | unknown | `serper.places` | Google Places search (name, address, coords, rating, phone, website) |
 
-## signalbase
-
-| Method | Path | Credits | Endpoint ID | Summary |
-|---|---|---|---|---|
-| GET | `/v1/signalbase/funding-signals` | unknown | `signalbase.funding_signals` | Get funding signals (companies with funding events) with filters, pagination, search |
-| GET | `/v1/signalbase/acquisition-signals` | unknown | `signalbase.acquisition_signals` | Get acquisition signals (M&A events) |
-| GET | `/v1/signalbase/job-change-signals` | unknown | `signalbase.job_change_signals` | Get job change signals (role-aware position filters, department) |
-| GET | `/v1/signalbase/hiring-signals` | unknown | `signalbase.hiring_signals` | Get hiring signals (open job postings, role-aware filters) |
-| GET | `/v1/signalbase/investors` | unknown | `signalbase.investors` | Get investor data (VC firms, angels, PE) |
-| GET | `/v1/signalbase/companies` | unknown | `signalbase.companies` | Browse/search companies with industry, headcount filters |
-
 ## sumble
 
 | Method | Path | Credits | Endpoint ID | Summary |
@@ -305,8 +294,8 @@ Generated from `catalog.json` (v2026.07.23). Base URL `https://api.coldiq.com`. 
 Everything below is unconfirmed against the live API. Confirm before production.
 
 - **Auth header** `X-KEY` is a guess — see [auth.md](auth.md).
-- **144 endpoints** are `verified:false` (all of them, pending a live smoke test).
-- **20 endpoints** have `credits:"unknown"` (cost unreadable in the dump):
+- **138 endpoints** are `verified:false` (all of them, pending a live smoke test).
+- **14 endpoints** have `credits:"unknown"` (cost unreadable in the dump):
   - `prospeo.enrich_person` — POST /v1/prospeo/enrich-person
   - `prospeo.bulk_enrich_person` — POST /v1/prospeo/bulk-enrich-person
   - `prospeo.enrich_company` — POST /v1/prospeo/enrich-company
@@ -314,12 +303,6 @@ Everything below is unconfirmed against the live API. Confirm before production.
   - `linkupapi.mail.finder` — POST /v1/linkupapi/data/mail/finder
   - `linkupapi.fundraising_companies` — POST /v1/linkupapi/data/fundraising-companies
   - `linkupapi.hiring_companies` — POST /v1/linkupapi/data/hiring-companies
-  - `signalbase.funding_signals` — GET /v1/signalbase/funding-signals
-  - `signalbase.acquisition_signals` — GET /v1/signalbase/acquisition-signals
-  - `signalbase.job_change_signals` — GET /v1/signalbase/job-change-signals
-  - `signalbase.hiring_signals` — GET /v1/signalbase/hiring-signals
-  - `signalbase.investors` — GET /v1/signalbase/investors
-  - `signalbase.companies` — GET /v1/signalbase/companies
   - `career_site_jobs.search.create` — POST /v1/career-site-jobs/search
   - `linkedin_jobs.search.create` — POST /v1/linkedin-jobs-api/search
   - `google_maps.scraper.create` — POST /v1/google-maps/scraper
